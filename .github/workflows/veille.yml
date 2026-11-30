@@ -18,7 +18,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 \
-            https://serveur-krokiz.vercel.app/api/veille \
+            https://app.krokiz.fr/api/veille \
             -H "Authorization: Bearer $CRON_SECRET")
           echo "Réponse : $code"
           test "$code" = "200"
